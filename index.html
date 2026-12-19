@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Open in Obsidian</title>
+<style>
+	:root { color-scheme: dark; }
+	body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #2c2c2c; color: #e8eaed;
+		font: 16px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+	main { width: min(420px, calc(100vw - 48px)); }
+	h1 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: #a8adb3; }
+	p { margin: 0 0 28px; font-size: 19px; }
+	a { display: block; padding: 14px 18px; border-radius: 10px; background: #443f5e; color: #b7abf8; text-align: center;
+		text-decoration: none; font-weight: 600; }
+	a:focus-visible { outline: 2px solid #b7abf8; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+	<h1 id="head">Open in Obsidian</h1>
+	<p id="what"></p>
+	<a id="go" href="#">Open in Obsidian</a>
+</main>
+<script>
+	// The morning digest email links here, as #do=snooze&text=<the row's words>. The words come after "#", so no server
+	// sees them. The button hands them to Home Base, a plugin in Obsidian, which keeps the choice in the digest note.
+	const p = new URLSearchParams(location.hash.slice(1));
+	const act = p.get('do'), text = (p.get('text') || '').trim().slice(0, 300);
+	const head = document.getElementById('head'), what = document.getElementById('what'), go = document.getElementById('go');
+	if ((act === 'snooze' || act === 'ignore') && text) {
+		head.textContent = act === 'snooze' ? 'Snooze' : 'Ignore';
+		what.textContent = text;
+		go.href = 'obsidian://homebase-choice?do=' + act + '&text=' + encodeURIComponent(text);
+	} else {
+		head.textContent = 'Nothing to open';
+		what.textContent = 'This link has no row in it.';
+		go.remove();
+	}
+</script>
+</body>
+</html>
