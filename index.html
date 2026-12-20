@@ -27,10 +27,15 @@
 <script>
 	// The morning digest email links here, as #do=snooze&text=<the row's words>. The words come after "#", so no server
 	// sees them. The button hands them to Home Base, a plugin in Obsidian, which keeps the choice in the digest note.
+		// A quick pick comes as #do=answer&text=<the row's words>&pick=<the answer> (2026-12-20, Cole: "yes, build quick picks").
 	const p = new URLSearchParams(location.hash.slice(1));
-	const act = p.get('do'), text = (p.get('text') || '').trim().slice(0, 300);
+	const act = p.get('do'), text = (p.get('text') || '').trim().slice(0, 300), pick = (p.get('pick') || '').trim().slice(0, 60);
 	const head = document.getElementById('head'), what = document.getElementById('what'), go = document.getElementById('go');
-	if ((act === 'snooze' || act === 'ignore') && text) {
+	if (act === 'answer' && text && pick) {
+		head.textContent = 'Answer: ' + pick;
+		what.textContent = text;
+		go.href = 'obsidian://homebase-choice?do=answer&text=' + encodeURIComponent(text) + '&pick=' + encodeURIComponent(pick);
+	} else if ((act === 'snooze' || act === 'ignore') && text) {
 		head.textContent = act === 'snooze' ? 'Snooze' : 'Ignore';
 		what.textContent = text;
 		go.href = 'obsidian://homebase-choice?do=' + act + '&text=' + encodeURIComponent(text);
